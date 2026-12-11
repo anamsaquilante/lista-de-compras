@@ -1,0 +1,450 @@
+/* =====================================================================
+   VISUAL DO APP
+   Índice:
+     1. Cores e fonte        (comece por aqui para mudar o visual)
+     2. Elementos básicos    (botões, campos, textos)
+     3. Cartões              (usados em todas as telas)
+     4. Topo
+     5. Painel central e barra de botões
+     6. Abas de baixo
+     7. Tela Compras
+     8. Tela Plano
+     9. Formulário de receita
+    10. Aviso rápido
+   ===================================================================== */
+
+/* ---------- 1. Cores e fonte ---------- */
+:root {
+	color-scheme: light;
+	--bg: #b7706e; /* fundo do app e da barra de botões */
+	--panel: #fffaef; /* fundo do painel central */
+	--card: #fffdf5; /* fundo dos cartões e botões */
+	--ink: #4b332d; /* marrom dos textos e contornos */
+	--mut: #443636; /* texto secundário */
+	--chip: #89809dad; /* etiqueta de quantidade e círculo do ícone */
+	--orange: #89809d; /* aba ativa e botão principal */
+	--green: #a1b0cf; /* botão + */
+	--check: #85bd88; /* círculo de item no carrinho */
+	--red: #e59ba8; /* cor de destaque */
+	--done: #efeeec; /* cartão de item no carrinho */
+	--fonte: "Gill Sans", ui-rounded, "Nunito", system-ui, sans-serif;
+}
+
+/* ---------- 2. Elementos básicos ---------- */
+* {
+	box-sizing: border-box;
+}
+[hidden] {
+	display: none !important;
+} /* o JavaScript usa "hidden" para esconder partes */
+html,
+body {
+	height: 100%;
+	margin: 0;
+}
+body {
+	background: var(--bg);
+	color: var(--ink);
+	font: 500 16px/1.4 var(--fonte);
+}
+
+/* largura máxima do app: aumente se quiser mais largo no computador */
+.app {
+	height: 100%;
+	max-width: 480px;
+	margin: 0 auto;
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 10px 10px 12px;
+}
+
+h1,
+h2 {
+	margin: 0;
+}
+h2 {
+	font-size: 0.9rem;
+	font-weight: 800;
+	margin: 18px 4px 8px;
+}
+
+button,
+input,
+select,
+textarea {
+	font: inherit;
+	color: var(--ink);
+	background: var(--card);
+	border: 2px solid var(--ink);
+	border-radius: 12px;
+	padding: 6px 11px;
+	min-width: 0;
+	max-width: 100%;
+}
+button {
+	cursor: pointer;
+	font-weight: 700;
+	border-radius: 999px;
+	box-shadow: 2px 2px 0 var(--ink);
+}
+button:active {
+	transform: translate(2px, 2px);
+	box-shadow: none;
+} /* efeito de apertar */
+button.p {
+	background: var(--orange);
+} /* botão principal */
+button:disabled {
+	opacity: 0.45;
+	cursor: default;
+}
+:focus-visible {
+	outline: 3px solid var(--green);
+	outline-offset: 2px;
+}
+svg {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+details summary {
+	cursor: pointer;
+	font-size: 0.9rem;
+	font-weight: 700;
+}
+
+.row {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	flex-wrap: wrap;
+}
+.mut {
+	color: var(--mut);
+	font-size: 0.88rem;
+}
+.num {
+	font-variant-numeric: tabular-nums;
+}
+
+/* larguras dos campos */
+.campo-qtd {
+	width: 90px;
+}
+.campo-qtd-despensa {
+	width: 100px;
+}
+.campo-rende {
+	width: 70px;
+}
+.campo-cheio {
+	width: 100%;
+}
+
+/* ---------- 3. Cartões ---------- */
+.list {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	margin: 4px 0;
+} /* gap = espaço entre cartões */
+.it,
+.box {
+	background: var(--card);
+	border: 2px solid var(--ink);
+	border-radius: 12px;
+}
+.it {
+	display: flex;
+	gap: 14px;
+	align-items: center;
+	padding: 11px 12px;
+	flex-wrap: wrap;
+	text-align: left;
+	width: 100%;
+}
+.box {
+	padding: 12px;
+	margin: 0 0 12px;
+}
+.grow {
+	flex: 1 1 150px;
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+.name {
+	font-weight: 700;
+}
+.chip {
+	display: inline-block;
+	background: var(--chip);
+	color: var(--mut);
+	border-radius: 8px;
+	padding: 0 9px;
+	font-size: 0.88rem;
+}
+.tag {
+	font-size: 0.72rem;
+	padding: 0 8px;
+	border-radius: 99px;
+	background: var(--chip);
+	color: var(--mut);
+}
+/* círculo com o ícone do ingrediente */
+.ico {
+	width: 48px;
+	height: 48px;
+	flex: none;
+	display: grid;
+	place-items: center;
+	border-radius: 50%;
+	background: var(--chip);
+	border: 1px solid #e3d3b4;
+	font-size: 1.45rem;
+}
+
+/* ---------- 4. Topo ---------- */
+header {
+	display: grid;
+	grid-template-columns: 1fr auto 1fr;
+	align-items: center;
+	gap: 6px;
+}
+h1 {
+	grid-column: 2;
+	font-size: 1.35rem;
+	font-weight: 800;
+	white-space: nowrap;
+}
+#tools {
+	grid-column: 3;
+	display: flex;
+	justify-content: flex-end;
+}
+#tools button {
+	border: 0;
+	background: none;
+	box-shadow: none;
+	padding: 4px 5px;
+	display: grid;
+}
+#tools svg {
+	width: 22px;
+	height: 22px;
+}
+.month {
+	grid-column: 1 / -1;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 12px;
+	font-weight: 700;
+}
+.month button {
+	padding: 0 11px;
+}
+#monthName {
+	min-width: 10em;
+	text-align: center;
+}
+
+/* ---------- 5. Painel central e barra de botões ---------- */
+.screen {
+	flex: 1;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	margin: 3px;
+	background: var(--panel);
+	border: 2px solid var(--ink);
+	border-radius: 18px;
+	outline: 2px solid var(--ink);
+	outline-offset: 3px; /* moldura dupla */
+}
+#scroll {
+	flex: 1;
+	overflow: auto;
+	padding: 12px 12px 18px;
+}
+#status {
+	padding: 6px 12px;
+}
+#status:empty {
+	display: none;
+}
+#bar {
+	display: flex;
+	gap: 10px;
+	align-items: center;
+	background: var(--bg);
+	border-top: 2px solid var(--ink);
+	padding: 9px 0 9px 14px;
+	min-height: 62px;
+}
+#bar > :last-child:not(.fab) {
+	margin-right: 10px;
+}
+#bar button:not(.fab) {
+	font-size: 0.9rem;
+	white-space: nowrap;
+}
+/* botão + verde, encostado na direita */
+#bar .fab {
+	margin-left: auto;
+	flex: none;
+	width: 52px;
+	height: 50px;
+	padding: 0;
+	background: var(--green);
+	color: #fff;
+	border-right: 0;
+	border-radius: 25px 0 0 25px;
+	font-size: 2rem;
+	font-weight: 800;
+	line-height: 1;
+}
+
+/* ---------- 6. Abas de baixo ---------- */
+nav {
+	display: grid;
+	grid-template-columns: repeat(4, 1fr);
+	gap: 6px;
+} /* 4 = número de abas */
+nav a {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 2px;
+	padding: 8px 0 6px;
+	font-size: 0.7rem;
+	font-weight: 700;
+	color: var(--ink);
+	text-decoration: none;
+	background: var(--card);
+	border: 2px solid var(--ink);
+	border-radius: 12px;
+	box-shadow: 2px 2px 0 var(--ink);
+}
+nav a[aria-current="page"] {
+	background: var(--orange);
+} /* aba da tela aberta */
+nav svg {
+	width: 22px;
+	height: 22px;
+}
+
+/* ---------- 7. Tela Compras ---------- */
+button.it {
+	border-radius: 12px;
+	box-shadow: none;
+	font-weight: 500;
+}
+.done {
+	background: var(--done);
+}
+.done .name {
+	text-decoration: line-through;
+	color: var(--mut);
+}
+.done .ico {
+	background: var(--check);
+	border-color: var(--check);
+	color: #fff;
+	font-weight: 800;
+}
+/* linha tracejada "No carrinho" */
+.cartline {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 20px 0 16px;
+	color: var(--mut);
+	font-size: 0.88rem;
+}
+.cartline::before,
+.cartline::after {
+	content: "";
+	flex: 1;
+	border-top: 2px dashed #d8cdb8;
+}
+.ja-tem {
+	margin: 18px 4px;
+}
+
+/* ---------- 8. Tela Plano ---------- */
+.step {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+} /* botões − 0 + */
+.step output {
+	min-width: 2ch;
+	text-align: center;
+	font-weight: 800;
+}
+
+/* ---------- 9. Formulário de receita ---------- */
+.ing {
+	display: grid;
+	grid-template-columns: 1fr 1fr 1fr;
+	gap: 6px;
+	margin-top: 10px;
+}
+.ing > * {
+	width: 100%;
+}
+.ing .n {
+	grid-column: 1 / -1;
+} /* nome ocupa a linha toda */
+.ing button {
+	grid-column: 3;
+}
+
+/* ---------- 10. Aviso rápido ---------- */
+#toast {
+	position: fixed;
+	left: 50%;
+	transform: translateX(-50%);
+	bottom: 160px;
+	background: var(--ink);
+	color: var(--card);
+	border-radius: 14px;
+	padding: 9px 14px;
+	display: none;
+	gap: 12px;
+	align-items: center;
+	width: max-content;
+	max-width: 92vw;
+	z-index: 3;
+}
+
+/* quem pede menos animação no sistema não vê nenhuma */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation: none !important;
+		transition: none !important;
+	}
+}
+
+/* ---------- Filtro por refeição (telas Plano e Receitas) ---------- */
+.filtros {
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+	padding: 2px 0 8px;
+	max-width: fit-content;
+}
+.filtros button {
+	flex: none;
+	font-size: 12px;
+	padding: px 12px;
+}
+.filtros button[aria-pressed="true"] {
+	background: var(--orange);
+} /* refeição escolhida */
