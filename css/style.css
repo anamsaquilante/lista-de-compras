@@ -549,3 +549,29 @@ button.it:active {
 	color: var(--orange);
 	font-weight: 700;
 }
+
+/* ---------- 15. Botões da receita: pequenos, só ícone, canto inferior direito ---------- */
+#listaReceitas .it {
+	flex-direction: column;
+	align-items: stretch;
+	gap: 6px;
+}
+#listaReceitas .grow {
+	flex: none; /* em coluna, a base de 150px virava altura e deixava um vazio */
+}
+.acoes-receita {
+	align-self: flex-end; /* canto direito, embaixo do cartão */
+	display: flex;
+	gap: 6px;
+}
+.acoes-receita button {
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	display: grid;
+	place-items: center;
+}
+.acoes-receita svg {
+	width: 18px;
+	height: 18px;
+}

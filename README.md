@@ -4,7 +4,7 @@ App de planejamento de refeições e lista de compras por necessidade, com visua
 
 ## O que faz
 
-- Plano sem datas: marque "Fiz 1 porção" para descontar os ingredientes da despensa
+- Plano sem datas: marque "Preparado" para descontar os ingredientes da despensa
 - Lista de compras sem datas: item que zera na despensa sai de lá e entra na lista; "Comprei" devolve o item à despensa. Itens avulsos com o +
 - Despensa separada por categoria, com filtro; item que zera some da despensa
 - Rap10 e pão de forma são comprados em pacotes (`PACOTE`, em `js/dados.js`)
@@ -36,13 +36,13 @@ js/telas/        o que cada tela faz (um arquivo por tela)
 
 ## Onde mexer
 
-| Quero mudar | Arquivo |
-| --- | --- |
-| Textos, botões e ordem das coisas numa tela | o `.html` da tela |
-| Desenho de um cartão | o `<template>` no fim do `.html` da tela |
-| Cores e fonte | `css/style.css`, seção 1 |
-| Ingredientes | `js/dados.js` |
-| Ícone (pixel art) de um ingrediente | `js/icones.js` |
+| Quero mudar                                 | Arquivo                                  |
+| ------------------------------------------- | ---------------------------------------- |
+| Textos, botões e ordem das coisas numa tela | o `.html` da tela                        |
+| Desenho de um cartão                        | o `<template>` no fim do `.html` da tela |
+| Cores e fonte                               | `css/style.css`, seção 1                 |
+| Ingredientes                                | `js/dados.js`                            |
+| Ícone (pixel art) de um ingrediente                     | `js/icones.js`                           |
 
 O topo e as abas se repetem nos 4 arquivos `.html`: ao mudar um deles, mude nos outros também.
 

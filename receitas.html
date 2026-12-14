@@ -119,8 +119,15 @@
 						<div class="mut" data-campo="preparo"></div>
 					</details>
 				</div>
-				<button data-a="edit">Editar</button>
-				<button data-a="del">Excluir</button>
+				<!-- botões pequenos (só ícone) no canto inferior direito do cartão -->
+				<div class="acoes-receita">
+					<button data-a="edit" aria-label="Editar receita" title="Editar">
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z" /><path d="M13 7l4 4" /></svg>
+					</button>
+					<button data-a="del" aria-label="Excluir receita" title="Excluir">
+						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14" /><path d="M9 7V4h6v3" /><path d="M7 7l1 13h8l1-13" /></svg>
+					</button>
+				</div>
 			</div>
 		</template>
 
