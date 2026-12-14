@@ -3,7 +3,13 @@
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width,initial-scale=1" />
-		<title>Compras · Feira do mês</title>
+		<title>Compras · Mercado</title>
+		<link rel="manifest" href="manifest.webmanifest" />
+		<meta name="theme-color" content="#6bb1ad" />
+		<meta name="mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-capable" content="yes" />
+		<meta name="apple-mobile-web-app-title" content="Mercado" />
+		<link rel="apple-touch-icon" href="icones/apple-touch-icon.png" />
 		<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
 		<link href="css/style.css" rel="stylesheet" />
 	</head>
@@ -18,6 +24,13 @@
 						<svg viewBox="0 0 24 24" aria-hidden="true">
 							<rect x="5" y="5" width="14" height="16" rx="2" />
 							<path d="M9 3h6v4H9zM9 12h6M9 16h6" />
+						</svg>
+					</button>
+					<!-- cópia de segurança dos dados (abre a caixa logo abaixo) -->
+					<button data-a="backup" aria-label="Cópia de segurança" title="Cópia de segurança">
+						<svg viewBox="0 0 24 24" aria-hidden="true">
+							<path d="M5 4h11l3 3v13H5z" />
+							<path d="M8 4v5h7V4M8 20v-6h8v6" />
 						</svg>
 					</button>
 				</div>
@@ -46,6 +59,18 @@
 							<button class="p">Pôr na lista</button>
 							<button type="button" data-a="plus">Fechar</button>
 						</form>
+
+						<!-- Caixa de cópia de segurança: exporta/importa todos os seus dados -->
+						<div class="box" id="backupBox" hidden>
+							<b>Cópia de segurança</b>
+							<p class="mut">Seus dados ficam só neste aparelho. Exporte um arquivo para guardar ou para levar a outro celular.</p>
+							<div class="row">
+								<button class="p" data-a="exportar">Exportar dados</button>
+								<button data-a="importar">Importar dados</button>
+								<button data-a="backup">Fechar</button>
+							</div>
+							<input type="file" id="arquivoBackup" accept=".json,application/json" hidden />
+						</div>
 
 						<div class="box" id="vazia" hidden>Sua lista está vazia. Quando um item da despensa acabar, ele aparece aqui. Toque em + para adicionar um item.</div>
 

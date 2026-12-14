@@ -320,3 +320,10 @@ function local() {
 		);
 	}
 })();
+
+/* ---------- Modo offline ----------
+   Registra o sw.js (guarda os arquivos no celular). Só funciona quando o app
+   é aberto por um endereço https (GitHub Pages), não ao abrir o arquivo direto. */
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+	navigator.serviceWorker.register("sw.js").catch(() => {});
+}

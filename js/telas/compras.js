@@ -64,11 +64,57 @@ Object.assign(ACOES, {
       save('plan', 'lista', antesLista);
     });
   },
+  // abre/fecha a caixa de cópia de segurança
+  backup() {
+    $('backupBox').hidden = !$('backupBox').hidden;
+    return false;
+  },
+  // baixa um arquivo .json com tudo (receitas, despensa, lista e ingredientes)
+  exportar() {
+    const dia = new Date().toISOString().slice(0, 10);
+    const arquivo = { app: 'mercado', versao: 1, dados: { recipes: S.recipes, pantry: S.pantry, plan: S.plan, ing: S.ing } };
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([JSON.stringify(arquivo, null, 1)], { type: 'application/json' }));
+    a.download = `mercado-${dia}.json`;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    toast('Arquivo de backup gerado');
+    return false;
+  },
+  // escolhe um arquivo de backup (o que acontece depois está logo abaixo)
+  importar() {
+    $('arquivoBackup').click();
+    return false;
+  },
   // copiar a lista como texto
   copy() {
     const t = shopping().filter(x => x.buy > 0).map(x => `- ${ing(x.k).name}: ${qtd(x)}`).join('\n');
     (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject())
       .then(() => toast('Lista copiada'), () => toast('Não consegui copiar neste navegador'));
     return false;  // false = não precisa redesenhar a tela
+  }
+});
+
+/* Importar: troca TODOS os dados deste aparelho pelos do arquivo escolhido */
+$('arquivoBackup').addEventListener('change', async (e) => {
+  const arquivo = e.target.files[0];
+  e.target.value = '';
+  if (!arquivo) return;
+  try {
+    const lido = JSON.parse(await arquivo.text());
+    const dados = lido.dados || lido;
+    const cols = ['recipes', 'pantry', 'plan', 'ing'];
+    if (!cols.every(c => dados[c] && typeof dados[c] === 'object')) throw new Error('formato');
+    if (!confirm('Trocar todos os dados deste aparelho pelos do arquivo? Isso não pode ser desfeito.')) return;
+    for (const c of cols) {
+      for (const id of Object.keys(S[c])) if (!(id in dados[c])) save(c, id, null);
+      for (const id of Object.keys(dados[c])) save(c, id, dados[c][id]);
+    }
+    $('backupBox').hidden = true;
+    toast('Dados importados');
+    render();
+  } catch (err) {
+    toast('Esse arquivo não é um backup do Mercado');
   }
 });

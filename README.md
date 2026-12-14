@@ -1,4 +1,4 @@
-# Feira do mês
+# Mercado
 
 App de planejamento de refeições e lista de compras por necessidade, com visual creme, contornos marrons e cartões arredondados.
 
