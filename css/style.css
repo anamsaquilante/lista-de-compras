@@ -221,6 +221,11 @@ details summary {
 	box-shadow: inset 3px 3px 0 #a47c3f;
 	font-size: 1.5rem;
 }
+.ico svg {
+	display: block;
+	stroke: none; /* sem a linha que os outros ícones usam */
+	image-rendering: pixelated;
+}
 
 /* ---------- 4. Topo ---------- */
 header {
@@ -237,8 +242,10 @@ h1 {
 }
 #tools {
 	grid-column: 3;
+	grid-row: 1; /* mesma linha da placa com o nome da tela */
 	display: flex;
 	justify-content: flex-end;
+	align-items: center;
 }
 #tools button {
 	border: 0;
@@ -254,6 +261,7 @@ h1 {
 /* placa de madeira com o mês */
 .month {
 	grid-column: 1 / -1;
+	grid-row: 1;
 	justify-self: center;
 	display: flex;
 	justify-content: center;
@@ -325,13 +333,13 @@ h1 {
 /* botão + verde, encostado na direita */
 #bar .fab {
 	margin-left: auto;
+	margin-right: 2.5px;
 	flex: none;
 	width: 52px;
 	height: 50px;
 	padding: 0;
 	background: var(--green);
 	color: #fff;
-	border-right: 0;
 	font-size: 2rem;
 	font-weight: 700;
 	line-height: 1;
@@ -473,7 +481,7 @@ button.it:active {
 /* ---------- 11. Filtro por refeição (telas Plano e Receitas) ---------- */
 .filtros {
 	display: flex;
-	gap: 8px;
+	gap: 5px;
 	flex-wrap: wrap;
 	padding: 2px 0 8px;
 }
@@ -497,4 +505,47 @@ button.it:active {
 		animation: none !important;
 		transition: none !important;
 	}
+}
+
+/* ---------- 12. Cartão da lista de compras: Comprei e X ficam na mesma linha ---------- */
+#listaFaltam .it {
+	flex-wrap: nowrap;
+	gap: 8px;
+}
+#listaFaltam .grow {
+	flex: 1 1 0;
+	min-width: 0;
+}
+#listaFaltam .it > button {
+	flex: none;
+	padding: 4px 8px;
+}
+
+/* ---------- 13. Lista de ingredientes da receita (com marcador •) ---------- */
+.ingredientes {
+	margin: 6px 0;
+	padding-left: 20px;
+	list-style: disc; /* o marcador • */
+	font-size: 0.9rem;
+}
+.ingredientes li {
+	margin: 2px 0;
+}
+.ingredientes li::marker {
+	color: var(--orange);
+}
+
+/* ---------- 14. Modo de preparo (lista numerada) ---------- */
+.preparo {
+	margin: 6px 0;
+	padding-left: 24px;
+	list-style: decimal; /* 1, 2, 3... */
+	font-size: 0.9rem;
+}
+.preparo li {
+	margin: 3px 0;
+}
+.preparo li::marker {
+	color: var(--orange);
+	font-weight: 700;
 }

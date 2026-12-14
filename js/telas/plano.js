@@ -1,16 +1,13 @@
 /* =====================================================================
-   TELA PLANO: porções de cada receita no mês
+   TELA PLANO: marque o que você fez para descontar da despensa
    ===================================================================== */
 
 /* cartão de uma receita (o desenho está no <template> do plano.html) */
 function cartaoPlano(id, r) {
-  const v = planDoc().items[id] || { times: 0, done: 0 };
   const el = molde('moldeReceita');
   marcarId(el, id);
   preencher(el, {
-    nome: r.name,
-    detalhe: v.done ? `${v.done} já feitas` : '',
-    porcoes: v.times
+    nome: r.name
   });
   campo(el, 'exemplo').hidden = !r.example;
   return el;
@@ -18,10 +15,6 @@ function cartaoPlano(id, r) {
 
 TELA = {
   desenhar() {
-    // oferece repetir o mês anterior quando este está vazio
-    const temPlano = m => Object.values(planDoc(m).items).some(v => v.times);
-    $('btnRepetir').hidden = temPlano(month) || !temPlano(shift(month, -1));
-
     // receitas agrupadas por refeição
     document.querySelectorAll('[data-secao]').forEach(secao => {
       const rs = Object.entries(S.recipes).filter(([, r]) => r.meal === secao.dataset.secao && passaFiltro(r));
@@ -37,26 +30,21 @@ TELA = {
 
 /* ---------- Botões desta tela ---------- */
 Object.assign(ACOES, {
-  // "Fiz 1 porção": desconta a despensa e conta a receita como feita
+  // "Fiz 1 porção": desconta a despensa.
+  // Item que chega a 0 sai da despensa e entra na lista de compras sozinho.
   cook(id) {
-    const r = clone(S.recipes[id]);
-    const before = { r: S.recipes[id], p: planDoc(), m: month, pan: r.items.map(i => [i.k, S.pantry[i.k]]) };
-    const p = clone(planDoc()), v = p.items[id] || { times: 0, done: 0 };
-    if (v.done < v.times) { v.done++; p.items[id] = v; save('plan', month, p); }
-    for (const i of r.items) if (S.pantry[i.k]) save('pantry', i.k, { ...S.pantry[i.k], qty: Math.max(0, S.pantry[i.k].qty - i.q / r.yield) });
-    r.made = (r.made || 0) + 1;
-    save('recipes', id, r);
+    const r = S.recipes[id];
+    const before = { pan: r.items.map(i => [i.k, S.pantry[i.k]]) };
+    for (const i of r.items) {
+      if (!S.pantry[i.k]) continue;
+      // ovo: se a receita pede só a gema ou a clara, desconta o ovo inteiro (ver DESCONTA_INTEIRO em dados.js)
+      let usado = i.q / r.yield;
+      if (DESCONTA_INTEIRO.includes(i.k)) usado = Math.ceil(usado - 1e-6);
+      save('pantry', i.k, { ...S.pantry[i.k], qty: Math.max(0, S.pantry[i.k].qty - usado) });
+    }
     toast('Anotado. Descontei da despensa.', () => {
-      save('recipes', id, before.r);
-      save('plan', before.m, before.p);
       before.pan.forEach(([k, q]) => q && save('pantry', k, q));
     });
-  },
-  copyPrev() {
-    const p = clone(planDoc(shift(month, -1)));
-    Object.values(p.items).forEach(v => v.done = 0);
-    p.bought = {}; p.extra = {}; p.skip = {};
-    save('plan', month, p);
   },
   examples() {
     Object.entries(EXAMPLES).forEach(([k, r]) => save('recipes', k, r));

@@ -25,8 +25,6 @@
 				<!-- ===== CONTEÚDO DA TELA ===== -->
 				<div id="scroll">
 					<main id="view" hidden>
-						<button data-a="copyPrev" id="btnRepetir" hidden>Repetir o plano do mês anterior</button>
-
 						<!-- Filtro por refeição: o JavaScript marca o botão escolhido (aria-pressed) -->
 						<div class="filtros" role="group" aria-label="Filtrar por refeição">
 							<button data-a="filtro" data-id="" aria-pressed="true">Todas</button>
@@ -111,13 +109,6 @@
 			<div class="it">
 				<div class="grow">
 					<b data-campo="nome"></b> <span class="tag" data-campo="exemplo">exemplo</span>
-					<div class="mut num" data-campo="detalhe"></div>
-				</div>
-				<div class="step">
-					<button data-a="times" data-d="-1" aria-label="Menos uma porção">−</button>
-					<output class="num" data-campo="porcoes"></output>
-					<button data-a="times" data-d="1" aria-label="Mais uma porção">+</button>
-					<button data-a="times" data-d="4">+4</button>
 				</div>
 				<button data-a="cook">Fiz 1 porção</button>
 			</div>

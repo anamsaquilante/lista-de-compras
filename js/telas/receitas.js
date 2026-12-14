@@ -71,15 +71,39 @@ TELA = {
       marcarId(el, id);
       preencher(el, {
         nome: r.name,
-        detalhe: `${MEALS[r.meal]} · rende ${r.yield}${r.made ? ` · feita ${r.made}×` : ''}`,
-        ingredientes: r.items.map(i => ing(i.k).name + ' ' + fmt(i.q, ing(i.k).unit)).join(', '),
-        preparo: r.steps
+        detalhe: `${MEALS[r.meal]} · rende ${r.yield}`
       });
+      // ingredientes: um <li> por item, com marcador (•)
+      campo(el, 'ingredientes').replaceChildren(...r.items.map(i => {
+        const li = document.createElement('li');
+        li.textContent = ing(i.k).name + ' · ' + fmt(i.q, ing(i.k).unit);
+        return li;
+      }));
+      campo(el, 'preparo').replaceChildren(...preparoHtml(r.steps));
       campo(el, 'exemplo').hidden = !r.example;
       return el;
     }));
   }
 };
+
+/* Monta o modo de preparo: os passos viram uma lista numerada (1, 2, 3...)
+   e as linhas que não são passos (avisos, "Leva: ...") viram um parágrafo. */
+function preparoHtml(texto) {
+  const linhas = (texto || '').split('\n').map(l => l.trim()).filter(Boolean);
+  const numerada = l => /^\d+[.)]\s+/.test(l);
+  const temNumeros = linhas.some(numerada);
+  const ehPasso = l => temNumeros ? numerada(l) : !/^leva:/i.test(l);
+  const passos = linhas.filter(ehPasso).map(l => l.replace(/^\d+[.)]\s+/, ''));
+  const notas = linhas.filter(l => !ehPasso(l));
+  const saida = notas.map(n => { const p = document.createElement('p'); p.textContent = n; return p; });
+  if (passos.length) {
+    const ol = document.createElement('ol');
+    ol.className = 'preparo';
+    passos.forEach(t => { const li = document.createElement('li'); li.textContent = t; ol.append(li); });
+    saida.push(ol);
+  }
+  return saida;
+}
 
 /* ---------- Botões desta tela ---------- */
 Object.assign(ACOES, {

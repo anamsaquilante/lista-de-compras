@@ -4,10 +4,10 @@ App de planejamento de refeições e lista de compras por necessidade, com visua
 
 ## O que faz
 
-- Plano mensal por porções de cada receita (café da manhã, almoço, lanche e jantar)
-- Lista de compras (não é mensal): o que acabou na despensa (quantidade 0; repõe a quantidade definida em "repor"), mais o que as receitas planejadas no mês de hoje pedem e a despensa não cobre, mais itens avulsos
+- Plano sem datas: marque "Fiz 1 porção" para descontar os ingredientes da despensa
+- Lista de compras sem datas: item que zera na despensa sai de lá e entra na lista; "Comprei" devolve o item à despensa. Itens avulsos com o +
+- Despensa separada por categoria, com filtro; item que zera some da despensa
 - Rap10 e pão de forma são comprados em pacotes (`PACOTE`, em `js/dados.js`)
-- "Fiz 1 porção" desconta os ingredientes da despensa
 - Filtro por refeição (café da manhã, almoço, lanche, jantar) nas telas Plano e Receitas
 
 ## Como abrir
@@ -28,7 +28,7 @@ plano.html       tela Plano
 receitas.html    tela Receitas
 css/style.css    visual das 4 telas
 js/dados.js      ingredientes, receitas de exemplo
-js/icones.js     emoji de cada ingrediente
+js/icones.js     ícones em pixel art de cada ingrediente
 js/base.js       salvamento e contas
 js/app.js        cliques, formulários e carregamento
 js/telas/        o que cada tela faz (um arquivo por tela)
@@ -42,7 +42,7 @@ js/telas/        o que cada tela faz (um arquivo por tela)
 | Desenho de um cartão | o `<template>` no fim do `.html` da tela |
 | Cores e fonte | `css/style.css`, seção 1 |
 | Ingredientes | `js/dados.js` |
-| Emoji de um ingrediente | `js/icones.js` |
+| Ícone (pixel art) de um ingrediente | `js/icones.js` |
 
 O topo e as abas se repetem nos 4 arquivos `.html`: ao mudar um deles, mude nos outros também.
 

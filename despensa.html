@@ -38,7 +38,12 @@
 							<button type="button" data-a="plus">Fechar</button>
 						</form>
 
+						<!-- Filtro por categoria: igual ao filtro de refeição do Plano. Os botões são criados pelo js/telas/despensa.js -->
+						<div class="filtros" id="filtroCat" role="group" aria-label="Filtrar por categoria"></div>
+
 						<div class="box" id="vazia" hidden>Nada anotado ainda. Toque em + para guardar o que você já tem em casa.</div>
+
+						<div class="box" id="semCat" hidden>Nenhum item nesta categoria.</div>
 
 						<div class="list" id="listaDespensa"></div>
 					</main>
@@ -98,12 +103,6 @@
 						<input class="num campo-qtd-despensa" type="number" min="0" step="any" data-campo="quantidade" />
 						<span class="mut" data-campo="unidade"></span>
 					</span>
-					<span class="row">
-						<span class="mut">repor</span>
-						<input class="num campo-qtd-despensa" type="number" min="0" step="any" data-campo="repor" />
-						<span class="mut">quando acabar</span>
-					</span>
-					<span class="mut" data-campo="aviso"></span>
 				</span>
 				<button data-a="delP">X</button>
 			</div>

@@ -84,17 +84,10 @@ const qtd = x => x.pack
 
 /* ---------- Contas ---------- */
 
-/* Lista de compras (por necessidade, não por mês) =
-     itens que ACABARAM na despensa (quantidade 0) + o que as receitas do plano do mês de hoje pedem
-     e a despensa não cobre + itens avulsos */
+/* Lista de compras (por necessidade, sem datas) =
+     itens que ACABARAM na despensa (quantidade 0) + itens avulsos (botão +) */
 function shopping() {
-  const need = {}, pl = S.plan[mesHoje] || { items: {} }, ld = listaDoc(), extra = ld.extra || {}, skip = ld.skip || {};
-  for (const [id, v] of Object.entries(pl.items || {})) {
-    const r = S.recipes[id];
-    if (!r) continue;
-    const left = Math.max(0, v.times - (v.done || 0));  // porções que ainda faltam fazer
-    for (const i of r.items) if (left) need[i.k] = (need[i.k] || 0) + i.q * left / (r.yield || 1);
-  }
+  const need = {}, ld = listaDoc(), extra = ld.extra || {}, skip = ld.skip || {};
   for (const k in extra) need[k] = need[k] || 0;
   for (const k in S.pantry) if (!(S.pantry[k].qty > 0)) need[k] = need[k] || 0;  // acabou na despensa
   return Object.entries(need).map(([k, q]) => {
@@ -140,15 +133,6 @@ function toast(msg, fn) {
   clearTimeout(tt);
   tt = setTimeout(() => t.style.display = 'none', 6000);  // 6000 = 6 segundos
 }
-
-/* ---------- Porções do plano: botões − + +4 ---------- */
-ACOES.times = (id, botao) => {
-  const p = clone(planDoc()), v = p.items[id] || { times: 0, done: 0 };
-  v.times = Math.max(0, v.times + Number(botao.dataset.d));
-  v.done = Math.min(v.done, v.times);
-  p.items[id] = v;
-  save('plan', month, p);
-};
 
 /* ---------- Botões do filtro ---------- */
 ACOES.filtro = id => {

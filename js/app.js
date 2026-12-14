@@ -5,11 +5,9 @@
 
 /* ---------- Desenhar ---------- */
 function render() {
-	// topo: só o Plano é por mês; nas outras telas mostra o nome da tela
-	const [y, m] = month.split("-");
-	const porMes = tab === "plano";
-	$("prev").hidden = $("next").hidden = !porMes;
-	$("monthName").textContent = porMes ? new Date(Number(y), m - 1, 1).toLocaleDateString("pt-BR", { month: "long", year: "numeric" }) : { compras: "Lista de compras", despensa: "Despensa", receitas: "Receitas" }[tab] || "";
+	// topo: o nome da tela (nenhuma tela segue datas)
+	$("prev").hidden = $("next").hidden = true;
+	$("monthName").textContent = { compras: "Lista de compras", despensa: "Despensa", plano: "Plano", receitas: "Receitas" }[tab] || "";
 	// sugestões de ingredientes
 	$("ingNames").replaceChildren(...Object.values({ ...baseIng, ...S.ing }).map((i) => new Option("", i.name)));
 	// botões do filtro: marca o escolhido
@@ -206,6 +204,53 @@ function ajustarPacotes() {
 	save("plan", hoje, p);
 }
 
+/* Ajusta as medidas: aveia, chia e grão de bico passam a ser em GRAMAS (antes eram "un").
+   Leva as receitas, a despensa e a lista para os códigos novos (aveia-em-flocos, chia, grao-de-bico).
+   Cada receita com chia usa 2 colheres de sopa = 24 g. Roda uma vez só. */
+function ajustarMedidas() {
+	const l = clone(S.plan.lista || { bought: {}, extra: {}, skip: {} });
+	if (l.medidasAjustadas) return;
+	// quanto vale 1 "un" antiga em gramas (1 pacote)
+	const pacote = { aveia: 500, chia: 100, "grao-de-bico": 500 };
+	const troca = { aveia: "aveia-em-flocos", "chia-em-graos": "chia", "grao-de-bico-cozido": "grao-de-bico" };
+	const novo = (k) => troca[k] || k;
+	// ingredientes
+	save("ing", "chia", { name: "Chia", unit: "g", sec: 3 });
+	save("ing", "aveia-em-flocos", { name: "Aveia em flocos", unit: "g", sec: 3 });
+	save("ing", "grao-de-bico", { name: "Grão de bico", unit: "g", sec: 3 });
+	for (const velho of Object.keys(troca)) if (S.ing[velho]) save("ing", velho, null);
+	// receitas
+	for (const [id, r] of Object.entries(S.recipes)) {
+		if (!r.items || !r.items.some((i) => troca[i.k])) continue;
+		save("recipes", id, { ...clone(r), items: r.items.map((i) => (troca[i.k] ? { ...i, k: novo(i.k), q: i.k === "chia-em-graos" ? 24 : i.q } : i)) });
+	}
+	// despensa: o que estava em "un" vira gramas (1 un = 1 pacote); o que já era em gramas só muda de código
+	for (const velho of ["aveia", "chia", "grao-de-bico", "chia-em-graos", "grao-de-bico-cozido"]) {
+		const v = S.pantry[velho];
+		if (!v) continue;
+		const emUn = velho in pacote;
+		const qty = emUn ? v.qty * pacote[velho] : v.qty;
+		const k = novo(velho);
+		const { repor, ...resto } = v;
+		save("pantry", k, { ...S.pantry[k], ...resto, qty: (k !== velho ? S.pantry[k]?.qty || 0 : 0) + qty });
+		if (k !== velho) save("pantry", velho, null);
+	}
+	// lista de compras: avulsos e excluídos
+	l.extra = l.extra || {};
+	l.skip = l.skip || {};
+	for (const velho of ["aveia", "chia", "grao-de-bico", "chia-em-graos", "grao-de-bico-cozido"]) {
+		const k = novo(velho);
+		if (l.extra[velho]) {
+			const q = velho in pacote ? l.extra[velho] * pacote[velho] : l.extra[velho];
+			delete l.extra[velho];
+			l.extra[k] = (l.extra[k] || 0) + q;
+		}
+		if (l.skip[velho] && k !== velho) { l.skip[k] = l.skip[velho]; delete l.skip[velho]; }
+	}
+	l.medidasAjustadas = true;
+	save("plan", "lista", l);
+}
+
 /* A lista de compras deixou de ser mensal: leva carrinho, avulsos e excluídos do mês de hoje
    para o documento "lista". Roda uma vez só. */
 function migrarLista() {
@@ -233,6 +278,7 @@ function local() {
 	limparExtras();
 	ajustarPacotes();
 	migrarLista();
+	ajustarMedidas();
 	ready = true;
 	$("status").textContent = "";
 	render();
@@ -260,6 +306,7 @@ function local() {
 					limparExtras();
 					ajustarPacotes();
 					migrarLista();
+					ajustarMedidas();
 					ready = true;
 					clearTimeout(timer);
 					$("status").textContent = "";

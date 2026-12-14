@@ -20,12 +20,6 @@
 							<path d="M9 3h6v4H9zM9 12h6M9 16h6" />
 						</svg>
 					</button>
-					<button data-a="all" aria-label="Marcar tudo" title="Marcar tudo">
-						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7l2 2 4-4M3 17l2 2 4-4M13 7h8M13 17h8" /></svg>
-					</button>
-					<button data-a="none" aria-label="Desmarcar tudo" title="Desmarcar tudo">
-						<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5l14 14M2 13l5 5 3-3M13 15l9-9" /></svg>
-					</button>
 				</div>
 				<div class="month">
 					<button id="prev" aria-label="Mês anterior">‹</button>
@@ -53,31 +47,15 @@
 							<button type="button" data-a="plus">Fechar</button>
 						</form>
 
-						<div class="box" id="vazia" hidden>Sua lista está vazia. Escolha porções na aba Plano ou toque em + para adicionar um item.</div>
+						<div class="box" id="vazia" hidden>Sua lista está vazia. Quando um item da despensa acabar, ele aparece aqui. Toque em + para adicionar um item.</div>
 
-						<!-- Itens que faltam pegar -->
+						<!-- Itens para comprar. "Comprei" manda o item de volta para a despensa. -->
 						<div class="list" id="listaFaltam"></div>
-
-						<!-- Itens no carrinho -->
-						<div class="cartline" id="linhaCarrinho" hidden>No carrinho</div>
-						<div class="list" id="listaCarrinho"></div>
-
-						<details class="ja-tem" id="jaTem" hidden>
-							<summary>Já tem em casa (<span id="jaTemTotal"></span>)</summary>
-							<div id="listaJaTem"></div>
-						</details>
-
-						<p class="mut" id="excluidos" hidden>
-							<span id="excluidosTotal"></span> fora da lista.
-							<button data-a="restore">Trazer de volta</button>
-						</p>
 					</main>
 				</div>
 
 				<!-- ===== BARRA DE BOTÕES ===== -->
 				<div id="bar">
-					<button data-a="stock" id="btnGuardar">Guardar na despensa</button>
-					<button data-a="drop" id="btnExcluir">Excluir</button>
 					<button class="p fab" data-a="plus" aria-label="Adicionar item">+</button>
 				</div>
 			</div>
@@ -121,14 +99,15 @@
 
 		<!-- ===== MOLDE de um item da lista (o JavaScript copia para cada item) ===== -->
 		<template id="moldeItem">
-			<button class="it" data-a="cart">
+			<div class="it">
 				<span class="ico" data-campo="icone" aria-hidden="true"></span>
 				<span class="grow">
 					<span class="name" data-campo="nome"></span><br />
 					<span class="chip num" data-campo="quantidade"></span>
-					<span class="mut" data-campo="temEmCasa"></span>
 				</span>
-			</button>
+				<button data-a="cart">Comprei</button>
+				<button data-a="drop" title="Tirar da lista">X</button>
+			</div>
 		</template>
 
 		<!-- ===== JAVASCRIPT (a ordem importa) ===== -->
