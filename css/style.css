@@ -17,21 +17,21 @@
 /* ---------- 1. Cores e fonte ---------- */
 :root {
 	color-scheme: light;
-	--bg: #78b04a; /* grama do fundo do app */
-	--grama2: #6fa543; /* segundo tom da grama (xadrez do fundo) */
-	--panel: #f6e2b0; /* pergaminho do painel central */
-	--card: #fbeccb; /* fundo dos cartões */
-	--ink: #4a2c12; /* marrom escuro dos textos e contornos */
-	--mut: #7a5632; /* texto secundário */
-	--chip: #e8c98a; /* etiqueta de quantidade */
-	--madeira: #c58a43; /* madeira clara: moldura, placa do mês */
-	--madeira-escura: #8b5a2b; /* madeira escura: bordas e encaixes */
-	--barra: #d9a15b; /* tábua da barra de botões e das abas */
-	--orange: #f0b640; /* dourado: aba ativa e botão principal */
-	--green: #5fa33b; /* botão + */
-	--check: #5fa33b; /* ícone de item no carrinho */
-	--red: #c0452f; /* cor de destaque */
-	--done: #dcc79a; /* cartão de item no carrinho */
+	--bg: #6bb1ad; /* Veranda Blue: fundo do app */
+	--grama2: #62a5a1; /* segundo tom do fundo (xadrez) */
+	--panel: #a7bcbd; /* Sky Cloud: painel central */
+	--card: #edecdb; /* Lychee: fundo dos cartões */
+	--ink: #2b4547; /* verde-petróleo escuro: textos e contornos */
+	--mut: #5a7274; /* texto secundário */
+	--chip: #e5a9a9; /* Melon: etiqueta de quantidade */
+	--madeira: #edecdb; /* Veranda Blue: moldura, placa do título */
+	--madeira-escura: #3f7f7b; /* azul mais escuro: bordas e encaixes */
+	--barra: #6bb1ad; /* barra de botões e das abas */
+	--orange: #e6748e; /* Cupid Pink: aba ativa e botão principal */
+	--green: #e6748e; /* botão + */
+	--check: #3f7f7b; /* ícone de item no carrinho */
+	--red: #c24a68; /* cor de destaque */
+	--done: #d9d8c4; /* cartão de item no carrinho */
 	--fonte: "Pixelify Sans", "Trebuchet MS", system-ui, sans-serif;
 }
 
@@ -81,34 +81,34 @@ select,
 textarea {
 	font: inherit;
 	color: var(--ink);
-	background: #fff6dc;
+	background: #fbfaf0;
 	border: 3px solid var(--ink);
 	border-radius: 0;
 	padding: 5px 10px;
 	min-width: 0;
 	max-width: 100%;
-	box-shadow: inset 2px 2px 0 #d8bd86; /* sombra de "afundado" nos campos */
+	box-shadow: inset 2px 2px 0 #d3d2bf; /* sombra de "afundado" nos campos */
 }
 /* botões: parecem tábuas em relevo */
 button {
 	cursor: pointer;
 	font-weight: 700;
-	background: #e9c98a;
+	background: #e5a9a9;
 	box-shadow:
-		inset 3px 3px 0 #f7e2b0,
-		inset -3px -3px 0 #c9a15e;
+		inset 3px 3px 0 #f4d2d2,
+		inset -3px -3px 0 #b97f84;
 }
 button:active {
 	transform: translateY(2px);
 	box-shadow:
-		inset 3px 3px 0 #c9a15e,
-		inset -3px -3px 0 #f7e2b0;
+		inset 3px 3px 0 #b97f84,
+		inset -3px -3px 0 #f4d2d2;
 } /* efeito de apertar */
 button.p {
 	background: var(--orange);
 	box-shadow:
-		inset 3px 3px 0 #ffd978,
-		inset -3px -3px 0 #c98a1c;
+		inset 3px 3px 0 #f5a3b5,
+		inset -3px -3px 0 #b94f6b;
 } /* botão principal */
 button:disabled {
 	opacity: 0.5;
@@ -170,8 +170,8 @@ details summary {
 	background: var(--card);
 	border: 3px solid var(--ink);
 	box-shadow:
-		inset 0 0 0 2px #e6c88c,
-		3px 3px 0 rgba(74, 44, 18, 0.35);
+		inset 0 0 0 2px #cfd2c0,
+		3px 3px 0 rgba(43, 69, 71, 0.35);
 }
 .it {
 	display: flex;
@@ -216,9 +216,9 @@ details summary {
 	flex: none;
 	display: grid;
 	place-items: center;
-	background: #d3b077;
+	background: #f8f7ec; /* quadradinho claro atrás do ícone */
 	border: 3px solid var(--madeira-escura);
-	box-shadow: inset 3px 3px 0 #a47c3f;
+	box-shadow: inset 3px 3px 0 #d3d2bf;
 	font-size: 1.5rem;
 }
 .ico svg {
@@ -269,10 +269,11 @@ h1 {
 	gap: 12px;
 	font-weight: 700;
 	background: var(--madeira);
+	color: var(--ink);
 	border: 4px solid var(--ink);
 	box-shadow:
-		inset 0 0 0 3px #e0a95e,
-		3px 3px 0 rgba(74, 44, 18, 0.4);
+		inset 0 0 0 3px #edecdb,
+		3px 3px 0 rgba(43, 69, 71, 0.4);
 	padding: 4px 12px;
 }
 .month button {
@@ -299,7 +300,7 @@ h1 {
 	box-shadow:
 		0 0 0 3px var(--ink),
 		inset 0 0 0 3px var(--madeira),
-		4px 4px 0 3px rgba(74, 44, 18, 0.35);
+		4px 4px 0 3px rgba(43, 69, 71, 0.35);
 	margin: 3px 3px 6px;
 }
 #scroll {
@@ -319,6 +320,7 @@ h1 {
 	gap: 10px;
 	align-items: center;
 	background: var(--barra);
+	color: var(--ink);
 	border-top: 4px solid var(--ink);
 	padding: 9px 0 9px 14px;
 	min-height: 62px;
@@ -344,8 +346,8 @@ h1 {
 	font-weight: 700;
 	line-height: 1;
 	box-shadow:
-		inset 3px 3px 0 #8ccd62,
-		inset -3px -3px 0 #3d7a22;
+		inset 3px 3px 0 #f5a3b5,
+		inset -3px -3px 0 #3f7f7b;
 }
 
 /* ---------- 6. Abas de baixo ---------- */
@@ -357,7 +359,7 @@ nav {
 	padding: 5px;
 	background: var(--madeira);
 	border: 4px solid var(--ink);
-	box-shadow: inset 0 0 0 3px #e0a95e;
+	box-shadow: inset 0 0 0 3px #edecdb;
 } /* 4 = número de abas */
 nav a {
 	display: flex;
@@ -369,14 +371,15 @@ nav a {
 	font-weight: 700;
 	color: var(--ink);
 	text-decoration: none;
-	background: #d3b077;
+	background: #6bb1ad;
 	border: 3px solid var(--madeira-escura);
-	box-shadow: inset 3px 3px 0 #a47c3f;
+	box-shadow: inset 3px 3px 0 #3f7f7b;
 }
 nav a[aria-current="page"] {
+	color: var(--ink);
 	background: var(--orange);
 	border-color: var(--ink);
-	box-shadow: inset 3px 3px 0 #ffd978;
+	box-shadow: inset 3px 3px 0 #f5a3b5;
 } /* aba da tela aberta */
 nav svg {
 	width: 22px;
@@ -387,12 +390,12 @@ nav svg {
 button.it {
 	font-weight: 500;
 	box-shadow:
-		inset 0 0 0 2px #e6c88c,
-		3px 3px 0 rgba(74, 44, 18, 0.35);
+		inset 0 0 0 2px #cfd2c0,
+		3px 3px 0 rgba(43, 69, 71, 0.35);
 }
 button.it:active {
 	transform: translate(2px, 2px);
-	box-shadow: inset 0 0 0 2px #e6c88c;
+	box-shadow: inset 0 0 0 2px #cfd2c0;
 }
 .done {
 	background: var(--done);
@@ -403,8 +406,8 @@ button.it:active {
 }
 .done .ico {
 	background: var(--check);
-	border-color: #3d7a22;
-	box-shadow: inset 3px 3px 0 #8ccd62;
+	border-color: #3f7f7b;
+	box-shadow: inset 3px 3px 0 #9bd3cf;
 	color: #fff;
 	font-weight: 700;
 }
@@ -493,8 +496,8 @@ button.it:active {
 .filtros button[aria-pressed="true"] {
 	background: var(--orange);
 	box-shadow:
-		inset 3px 3px 0 #c98a1c,
-		inset -3px -3px 0 #ffd978;
+		inset 3px 3px 0 #b94f6b,
+		inset -3px -3px 0 #f5a3b5;
 } /* refeição escolhida: parece apertado */
 
 /* quem pede menos animação no sistema não vê nenhuma */
@@ -515,6 +518,7 @@ button.it:active {
 #listaFaltam .grow {
 	flex: 1 1 0;
 	min-width: 0;
+	overflow-wrap: break-word; /* só quebra a palavra se ela não couber */
 }
 #listaFaltam .it > button {
 	flex: none;

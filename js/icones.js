@@ -6,7 +6,7 @@
 
 /* Cores: uma letra = uma cor. Mude aqui para mudar em todos os desenhos */
 const PALETA = {
-  k:'#4a2c12',            /* contorno marrom escuro */
+  k:'#2b4547',            /* contorno (verde-petróleo escuro) */
   r:'#d8452c', R:'#a52a1c', /* vermelho / vermelho escuro */
   o:'#f0902e', O:'#c06418', /* laranja */
   y:'#f4d548', Y:'#c9a02a', /* amarelo */
