@@ -22,7 +22,7 @@ function abrirFormulario(id) {
   $('rMeal').value = r.meal;
   $('rYield').value = r.yield;
   $('rSteps').value = r.steps;
-  $('rows').replaceChildren(...r.items.map(ingRow));
+  $('rows').replaceChildren(...(r.items.length ? r.items : [null, null, null]).map(ingRow));
   $('scroll').scrollTop = 0;
 }
 
@@ -40,7 +40,6 @@ function salvarReceita() {
     if (!g) custom.push([k, { name: n, unit: u, sec: 4 }]);
     items.push({ k, q });
   }
-  if (!items.length) { toast('Adicione pelo menos um ingrediente.'); return; }
   custom.forEach(([k, v]) => save('ing', k, v));
   save('recipes', editing, {
     name: $('rName').value.trim(),

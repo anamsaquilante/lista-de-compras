@@ -4,7 +4,7 @@
 
 /* um cartão da lista (o desenho está no <template> do compras.html) */
 function cartaoCompra(x) {
-  const c = !!(planDoc().bought || {})[x.k];  // já está no carrinho?
+  const c = !!(listaDoc().bought || {})[x.k];  // já está no carrinho?
   const el = molde('moldeItem');
   el.id = 'b-' + x.k;
   el.classList.toggle('done', c);
@@ -13,15 +13,15 @@ function cartaoCompra(x) {
   preencher(el, {
     icone: c ? '✓' : iconOf(x.k),
     nome: ing(x.k).name,
-    quantidade: fmt(x.buy, ing(x.k).unit),
-    temEmCasa: x.have && !c ? 'você tem ' + fmt(x.have, ing(x.k).unit) : ''
+    quantidade: qtd(x),
+    temEmCasa: c ? '' : x.acabou ? 'acabou na despensa' : x.have ? 'você tem ' + fmt(x.have, ing(x.k).unit) : ''
   });
   return el;
 }
 
 /* itens a comprar que estão no carrinho */
 function noCarrinho() {
-  const b = planDoc().bought || {};
+  const b = listaDoc().bought || {};
   return shopping().filter(x => x.buy > 0 && b[x.k]);
 }
 
@@ -29,7 +29,7 @@ TELA = {
   desenhar() {
     const all = shopping();
     const buy = all.filter(x => x.buy > 0), have = all.filter(x => x.buy <= 0);
-    const p = planDoc(), b = p.bought || {}, skipped = Object.keys(p.skip || {}).length;
+    const p = listaDoc(), b = p.bought || {}, skipped = Object.keys(p.skip || {}).length;
 
     $('pForm').hidden = !adding;
     $('vazia').hidden = !!all.length || adding;
@@ -59,11 +59,11 @@ TELA = {
 
   /* o que o formulário do + faz nesta tela: item avulso na lista */
   adicionar(k, qtd) {
-    const p = clone(planDoc());
+    const p = clone(listaDoc());
     p.extra = p.extra || {};
     p.extra[k] = (p.extra[k] || 0) + qtd;
     if (p.skip) delete p.skip[k];
-    save('plan', month, p);
+    save('plan', 'lista', p);
   }
 };
 
@@ -71,57 +71,57 @@ TELA = {
 Object.assign(ACOES, {
   // tocar num item: entra ou sai do carrinho
   cart(id) {
-    const p = clone(planDoc());
+    const p = clone(listaDoc());
     p.bought = p.bought || {};
     if (p.bought[id]) delete p.bought[id]; else p.bought[id] = true;
-    save('plan', month, p);
+    save('plan', 'lista', p);
   },
   // marcar tudo
   all() {
-    const p = clone(planDoc());
+    const p = clone(listaDoc());
     p.bought = {};
     shopping().filter(x => x.buy > 0).forEach(x => p.bought[x.k] = true);
-    save('plan', month, p);
+    save('plan', 'lista', p);
   },
   // desmarcar tudo
   none() {
-    const p = clone(planDoc());
+    const p = clone(listaDoc());
     p.bought = {};
-    save('plan', month, p);
+    save('plan', 'lista', p);
   },
   // copiar a lista como texto
   copy() {
-    const t = shopping().filter(x => x.buy > 0).map(x => `- ${ing(x.k).name}: ${fmt(x.buy, ing(x.k).unit)}`).join('\n');
+    const t = shopping().filter(x => x.buy > 0).map(x => `- ${ing(x.k).name}: ${qtd(x)}`).join('\n');
     (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject())
       .then(() => toast('Lista copiada'), () => toast('Não consegui copiar neste navegador'));
     return false;  // false = não precisa redesenhar a tela
   },
   // guardar o carrinho na despensa
   stock() {
-    const p = clone(planDoc()), l = noCarrinho();
-    l.forEach(x => save('pantry', x.k, { qty: (S.pantry[x.k]?.qty || 0) + x.buy }));
-    l.forEach(x => { if (p.extra) delete p.extra[x.k]; });
+    const p = clone(listaDoc()), l = noCarrinho();
+    l.forEach(x => save('pantry', x.k, { ...S.pantry[x.k], qty: (S.pantry[x.k]?.qty || 0) + x.buy * (x.pack || 1) }));
+    l.forEach(x => { if (p.extra) delete p.extra[x.k]; if (p.skip) delete p.skip[x.k]; });
     p.bought = {};
-    save('plan', month, p);
+    save('plan', 'lista', p);
     toast(l.length + ' itens guardados na despensa');
   },
   // excluir da lista o que está no carrinho
   drop() {
-    const old = clone(planDoc()), p = clone(old), m = month;
+    const old = clone(listaDoc()), p = clone(old);
     p.extra = p.extra || {};
     p.skip = p.skip || {};
     for (const x of noCarrinho()) {
       delete p.extra[x.k];
-      if (x.need > x.have) p.skip[x.k] = true;
+      p.skip[x.k] = true;
     }
     p.bought = {};
-    save('plan', m, p);
-    toast('Excluídos da lista', () => save('plan', m, old));
+    save('plan', 'lista', p);
+    toast('Excluídos da lista', () => save('plan', 'lista', old));
   },
   // trazer de volta os excluídos
   restore() {
-    const p = clone(planDoc());
+    const p = clone(listaDoc());
     p.skip = {};
-    save('plan', month, p);
+    save('plan', 'lista', p);
   }
 });

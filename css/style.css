@@ -1,5 +1,5 @@
 /* =====================================================================
-   VISUAL DO APP
+   VISUAL DO APP: estilo de fazenda, com madeira, pergaminho e grama
    Índice:
      1. Cores e fonte        (comece por aqui para mudar o visual)
      2. Elementos básicos    (botões, campos, textos)
@@ -11,23 +11,28 @@
      8. Tela Plano
      9. Formulário de receita
     10. Aviso rápido
+    11. Filtro por refeição
    ===================================================================== */
 
 /* ---------- 1. Cores e fonte ---------- */
 :root {
 	color-scheme: light;
-	--bg: #b7706e; /* fundo do app e da barra de botões */
-	--panel: #fffaef; /* fundo do painel central */
-	--card: #fffdf5; /* fundo dos cartões e botões */
-	--ink: #4b332d; /* marrom dos textos e contornos */
-	--mut: #443636; /* texto secundário */
-	--chip: #89809dad; /* etiqueta de quantidade e círculo do ícone */
-	--orange: #89809d; /* aba ativa e botão principal */
-	--green: #a1b0cf; /* botão + */
-	--check: #85bd88; /* círculo de item no carrinho */
-	--red: #e59ba8; /* cor de destaque */
-	--done: #efeeec; /* cartão de item no carrinho */
-	--fonte: "Gill Sans", ui-rounded, "Nunito", system-ui, sans-serif;
+	--bg: #78b04a; /* grama do fundo do app */
+	--grama2: #6fa543; /* segundo tom da grama (xadrez do fundo) */
+	--panel: #f6e2b0; /* pergaminho do painel central */
+	--card: #fbeccb; /* fundo dos cartões */
+	--ink: #4a2c12; /* marrom escuro dos textos e contornos */
+	--mut: #7a5632; /* texto secundário */
+	--chip: #e8c98a; /* etiqueta de quantidade */
+	--madeira: #c58a43; /* madeira clara: moldura, placa do mês */
+	--madeira-escura: #8b5a2b; /* madeira escura: bordas e encaixes */
+	--barra: #d9a15b; /* tábua da barra de botões e das abas */
+	--orange: #f0b640; /* dourado: aba ativa e botão principal */
+	--green: #5fa33b; /* botão + */
+	--check: #5fa33b; /* ícone de item no carrinho */
+	--red: #c0452f; /* cor de destaque */
+	--done: #dcc79a; /* cartão de item no carrinho */
+	--fonte: "Pixelify Sans", "Trebuchet MS", system-ui, sans-serif;
 }
 
 /* ---------- 2. Elementos básicos ---------- */
@@ -43,9 +48,10 @@ body {
 	margin: 0;
 }
 body {
-	background: var(--bg);
+	/* grama em xadrez */
+	background: var(--bg) repeating-conic-gradient(var(--grama2) 0 25%, var(--bg) 0 50%) 0 0 / 32px 32px;
 	color: var(--ink);
-	font: 500 16px/1.4 var(--fonte);
+	font: 500 17px/1.35 var(--fonte);
 }
 
 /* largura máxima do app: aumente se quiser mais largo no computador */
@@ -55,7 +61,7 @@ body {
 	margin: 0 auto;
 	display: flex;
 	flex-direction: column;
-	gap: 10px;
+	gap: 12px;
 	padding: 10px 10px 12px;
 }
 
@@ -64,8 +70,8 @@ h2 {
 	margin: 0;
 }
 h2 {
-	font-size: 0.9rem;
-	font-weight: 800;
+	font-size: 1.05rem;
+	font-weight: 700;
 	margin: 18px 4px 8px;
 }
 
@@ -75,44 +81,52 @@ select,
 textarea {
 	font: inherit;
 	color: var(--ink);
-	background: var(--card);
-	border: 2px solid var(--ink);
-	border-radius: 12px;
-	padding: 6px 11px;
+	background: #fff6dc;
+	border: 3px solid var(--ink);
+	border-radius: 0;
+	padding: 5px 10px;
 	min-width: 0;
 	max-width: 100%;
+	box-shadow: inset 2px 2px 0 #d8bd86; /* sombra de "afundado" nos campos */
 }
+/* botões: parecem tábuas em relevo */
 button {
 	cursor: pointer;
 	font-weight: 700;
-	border-radius: 999px;
-	box-shadow: 2px 2px 0 var(--ink);
+	background: #e9c98a;
+	box-shadow:
+		inset 3px 3px 0 #f7e2b0,
+		inset -3px -3px 0 #c9a15e;
 }
 button:active {
-	transform: translate(2px, 2px);
-	box-shadow: none;
+	transform: translateY(2px);
+	box-shadow:
+		inset 3px 3px 0 #c9a15e,
+		inset -3px -3px 0 #f7e2b0;
 } /* efeito de apertar */
 button.p {
 	background: var(--orange);
+	box-shadow:
+		inset 3px 3px 0 #ffd978,
+		inset -3px -3px 0 #c98a1c;
 } /* botão principal */
 button:disabled {
-	opacity: 0.45;
+	opacity: 0.5;
 	cursor: default;
 }
 :focus-visible {
-	outline: 3px solid var(--green);
+	outline: 3px dashed var(--ink);
 	outline-offset: 2px;
 }
 svg {
 	fill: none;
 	stroke: currentColor;
-	stroke-width: 2;
-	stroke-linecap: round;
-	stroke-linejoin: round;
+	stroke-width: 2.4;
+	stroke-linecap: square;
+	stroke-linejoin: miter;
 }
 details summary {
 	cursor: pointer;
-	font-size: 0.9rem;
 	font-weight: 700;
 }
 
@@ -124,7 +138,7 @@ details summary {
 }
 .mut {
 	color: var(--mut);
-	font-size: 0.88rem;
+	font-size: 0.95rem;
 }
 .num {
 	font-variant-numeric: tabular-nums;
@@ -154,14 +168,16 @@ details summary {
 .it,
 .box {
 	background: var(--card);
-	border: 2px solid var(--ink);
-	border-radius: 12px;
+	border: 3px solid var(--ink);
+	box-shadow:
+		inset 0 0 0 2px #e6c88c,
+		3px 3px 0 rgba(74, 44, 18, 0.35);
 }
 .it {
 	display: flex;
 	gap: 14px;
 	align-items: center;
-	padding: 11px 12px;
+	padding: 10px 12px;
 	flex-wrap: wrap;
 	text-align: left;
 	width: 100%;
@@ -181,29 +197,29 @@ details summary {
 .chip {
 	display: inline-block;
 	background: var(--chip);
-	color: var(--mut);
-	border-radius: 8px;
-	padding: 0 9px;
-	font-size: 0.88rem;
+	color: var(--ink);
+	border: 2px solid var(--madeira);
+	padding: 0 8px;
+	font-size: 0.95rem;
 }
 .tag {
-	font-size: 0.72rem;
-	padding: 0 8px;
-	border-radius: 99px;
+	font-size: 0.8rem;
+	padding: 0 6px;
 	background: var(--chip);
+	border: 2px solid var(--madeira);
 	color: var(--mut);
 }
-/* círculo com o ícone do ingrediente */
+/* quadradinho de inventário com o ícone do ingrediente */
 .ico {
 	width: 48px;
 	height: 48px;
 	flex: none;
 	display: grid;
 	place-items: center;
-	border-radius: 50%;
-	background: var(--chip);
-	border: 1px solid #e3d3b4;
-	font-size: 1.45rem;
+	background: #d3b077;
+	border: 3px solid var(--madeira-escura);
+	box-shadow: inset 3px 3px 0 #a47c3f;
+	font-size: 1.5rem;
 }
 
 /* ---------- 4. Topo ---------- */
@@ -216,7 +232,7 @@ header {
 h1 {
 	grid-column: 2;
 	font-size: 1.35rem;
-	font-weight: 800;
+	font-weight: 700;
 	white-space: nowrap;
 }
 #tools {
@@ -235,20 +251,31 @@ h1 {
 	width: 22px;
 	height: 22px;
 }
+/* placa de madeira com o mês */
 .month {
 	grid-column: 1 / -1;
+	justify-self: center;
 	display: flex;
 	justify-content: center;
 	align-items: center;
 	gap: 12px;
 	font-weight: 700;
+	background: var(--madeira);
+	border: 4px solid var(--ink);
+	box-shadow:
+		inset 0 0 0 3px #e0a95e,
+		3px 3px 0 rgba(74, 44, 18, 0.4);
+	padding: 4px 12px;
 }
 .month button {
 	padding: 0 11px;
 }
 #monthName {
-	min-width: 10em;
+	min-width: 9em;
 	text-align: center;
+}
+#monthName::first-letter {
+	text-transform: uppercase;
 }
 
 /* ---------- 5. Painel central e barra de botões ---------- */
@@ -258,12 +285,14 @@ h1 {
 	display: flex;
 	flex-direction: column;
 	overflow: hidden;
-	margin: 3px;
 	background: var(--panel);
-	border: 2px solid var(--ink);
-	border-radius: 18px;
-	outline: 2px solid var(--ink);
-	outline-offset: 3px; /* moldura dupla */
+	/* moldura de madeira em três camadas */
+	border: 6px solid var(--madeira-escura);
+	box-shadow:
+		0 0 0 3px var(--ink),
+		inset 0 0 0 3px var(--madeira),
+		4px 4px 0 3px rgba(74, 44, 18, 0.35);
+	margin: 3px 3px 6px;
 }
 #scroll {
 	flex: 1;
@@ -276,12 +305,13 @@ h1 {
 #status:empty {
 	display: none;
 }
+/* tábua de baixo, onde ficam os botões da tela */
 #bar {
 	display: flex;
 	gap: 10px;
 	align-items: center;
-	background: var(--bg);
-	border-top: 2px solid var(--ink);
+	background: var(--barra);
+	border-top: 4px solid var(--ink);
 	padding: 9px 0 9px 14px;
 	min-height: 62px;
 }
@@ -289,7 +319,7 @@ h1 {
 	margin-right: 10px;
 }
 #bar button:not(.fab) {
-	font-size: 0.9rem;
+	font-size: 0.95rem;
 	white-space: nowrap;
 }
 /* botão + verde, encostado na direita */
@@ -302,35 +332,43 @@ h1 {
 	background: var(--green);
 	color: #fff;
 	border-right: 0;
-	border-radius: 25px 0 0 25px;
 	font-size: 2rem;
-	font-weight: 800;
+	font-weight: 700;
 	line-height: 1;
+	box-shadow:
+		inset 3px 3px 0 #8ccd62,
+		inset -3px -3px 0 #3d7a22;
 }
 
 /* ---------- 6. Abas de baixo ---------- */
+/* barra de ferramentas, com um "espaço" para cada tela */
 nav {
 	display: grid;
 	grid-template-columns: repeat(4, 1fr);
-	gap: 6px;
+	gap: 5px;
+	padding: 5px;
+	background: var(--madeira);
+	border: 4px solid var(--ink);
+	box-shadow: inset 0 0 0 3px #e0a95e;
 } /* 4 = número de abas */
 nav a {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
 	gap: 2px;
-	padding: 8px 0 6px;
-	font-size: 0.7rem;
+	padding: 6px 0 4px;
+	font-size: 0.8rem;
 	font-weight: 700;
 	color: var(--ink);
 	text-decoration: none;
-	background: var(--card);
-	border: 2px solid var(--ink);
-	border-radius: 12px;
-	box-shadow: 2px 2px 0 var(--ink);
+	background: #d3b077;
+	border: 3px solid var(--madeira-escura);
+	box-shadow: inset 3px 3px 0 #a47c3f;
 }
 nav a[aria-current="page"] {
 	background: var(--orange);
+	border-color: var(--ink);
+	box-shadow: inset 3px 3px 0 #ffd978;
 } /* aba da tela aberta */
 nav svg {
 	width: 22px;
@@ -339,9 +377,14 @@ nav svg {
 
 /* ---------- 7. Tela Compras ---------- */
 button.it {
-	border-radius: 12px;
-	box-shadow: none;
 	font-weight: 500;
+	box-shadow:
+		inset 0 0 0 2px #e6c88c,
+		3px 3px 0 rgba(74, 44, 18, 0.35);
+}
+button.it:active {
+	transform: translate(2px, 2px);
+	box-shadow: inset 0 0 0 2px #e6c88c;
 }
 .done {
 	background: var(--done);
@@ -352,9 +395,10 @@ button.it {
 }
 .done .ico {
 	background: var(--check);
-	border-color: var(--check);
+	border-color: #3d7a22;
+	box-shadow: inset 3px 3px 0 #8ccd62;
 	color: #fff;
-	font-weight: 800;
+	font-weight: 700;
 }
 /* linha tracejada "No carrinho" */
 .cartline {
@@ -363,13 +407,12 @@ button.it {
 	gap: 10px;
 	margin: 20px 0 16px;
 	color: var(--mut);
-	font-size: 0.88rem;
 }
 .cartline::before,
 .cartline::after {
 	content: "";
 	flex: 1;
-	border-top: 2px dashed #d8cdb8;
+	border-top: 3px dashed var(--madeira);
 }
 .ja-tem {
 	margin: 18px 4px;
@@ -384,7 +427,12 @@ button.it {
 .step output {
 	min-width: 2ch;
 	text-align: center;
-	font-weight: 800;
+	font-weight: 700;
+}
+
+/* modo de preparo: respeita as quebras de linha */
+[data-campo="preparo"] {
+	white-space: pre-line;
 }
 
 /* ---------- 9. Formulário de receita ---------- */
@@ -412,7 +460,7 @@ button.it {
 	bottom: 160px;
 	background: var(--ink);
 	color: var(--card);
-	border-radius: 14px;
+	border: 3px solid var(--madeira);
 	padding: 9px 14px;
 	display: none;
 	gap: 12px;
@@ -421,6 +469,25 @@ button.it {
 	max-width: 92vw;
 	z-index: 3;
 }
+
+/* ---------- 11. Filtro por refeição (telas Plano e Receitas) ---------- */
+.filtros {
+	display: flex;
+	gap: 8px;
+	flex-wrap: wrap;
+	padding: 2px 0 8px;
+}
+.filtros button {
+	flex: none;
+	font-size: 0.9rem;
+	padding: 3px 12px;
+}
+.filtros button[aria-pressed="true"] {
+	background: var(--orange);
+	box-shadow:
+		inset 3px 3px 0 #c98a1c,
+		inset -3px -3px 0 #ffd978;
+} /* refeição escolhida: parece apertado */
 
 /* quem pede menos animação no sistema não vê nenhuma */
 @media (prefers-reduced-motion: reduce) {
@@ -431,20 +498,3 @@ button.it {
 		transition: none !important;
 	}
 }
-
-/* ---------- Filtro por refeição (telas Plano e Receitas) ---------- */
-.filtros {
-	align-items: center;
-	gap: 8px;
-	flex-wrap: wrap;
-	padding: 2px 0 8px;
-	max-width: fit-content;
-}
-.filtros button {
-	flex: none;
-	font-size: 12px;
-	padding: px 12px;
-}
-.filtros button[aria-pressed="true"] {
-	background: var(--orange);
-} /* refeição escolhida */

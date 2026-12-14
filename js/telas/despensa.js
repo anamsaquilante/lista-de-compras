@@ -12,12 +12,17 @@ TELA = {
     $('listaDespensa').replaceChildren(...l.map(([k, v]) => {
       const el = molde('moldeItem');
       marcarId(el, k);
-      preencher(el, { icone: iconOf(k), nome: ing(k).name, unidade: ing(k).unit });
+      preencher(el, { icone: iconOf(k), nome: ing(k).name, unidade: ing(k).unit, aviso: v.qty > 0 ? '' : 'acabou: está na lista de compras' });
       const qtd = campo(el, 'quantidade');
       qtd.value = Math.round(v.qty * 10) / 10;
       qtd.id = 'q-' + k;
       qtd.dataset.q = k;
       qtd.setAttribute('aria-label', 'Quantidade de ' + ing(k).name);
+      const rep = campo(el, 'repor');
+      rep.value = Math.round(reporDe(k) * 10) / 10;
+      rep.id = 'r-' + k;
+      rep.dataset.repor = k;
+      rep.setAttribute('aria-label', 'Repor ' + ing(k).name + ' quando acabar');
       el.querySelector('[data-a="delP"]').setAttribute('aria-label', 'Remover ' + ing(k).name);
       return el;
     }));
@@ -25,7 +30,8 @@ TELA = {
 
   /* o que o formulário do + faz nesta tela */
   adicionar(k, qtd) {
-    save('pantry', k, { qty: qtd });
+    save('pantry', k, { ...S.pantry[k], qty: qtd });
+    if (qtd > 0) limparSkip(k);
   }
 };
 

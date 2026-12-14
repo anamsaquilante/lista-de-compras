@@ -27,6 +27,7 @@ let adding = false;  // formulário do botão + aberto
 
 
 const now = new Date();
+const mesHoje = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');  // mês de hoje
 let month = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0');
 // lembra o mês escolhido quando você troca de tela
 try { month = sessionStorage.getItem('feira-mes') || month; } catch (e) {}
@@ -50,6 +51,18 @@ const marcarId = (el, id) => [el, ...el.querySelectorAll('[data-a]')].forEach(b 
 const ing = k => S.ing[k] || baseIng[k] || { name: k, unit: 'g', sec: 4 };
 /* plano do mês */
 const planDoc = (m = month) => S.plan[m] || { items: {}, bought: {} };
+/* A LISTA DE COMPRAS NÃO É MENSAL: carrinho, itens avulsos e excluídos ficam num documento só ('lista') */
+const listaDoc = () => S.plan['lista'] || { bought: {}, extra: {}, skip: {} };
+/* quanto comprar quando o item acaba na despensa: o que você definiu em "repor"; senão 1 pacote,
+   senão a quantidade da planilha; senão 1 un, 500 g ou 1 L */
+const PADRAO_REPOR = {};
+LISTA_PLANILHA.forEach(([n, , , q]) => { PADRAO_REPOR[key(n)] = q; });
+const reporDe = k => S.pantry[k]?.repor || PACOTE[k] || PADRAO_REPOR[k] || ({ un: 1, g: 500, ml: 1000 })[ing(k).unit] || 1;
+/* o item voltou à despensa: deixa de estar "excluído" da lista */
+function limparSkip(k) {
+  const l = listaDoc();
+  if (l.skip && l.skip[k]) { const n = clone(l); delete n.skip[k]; save('plan', 'lista', n); }
+}
 
 /* anda d meses para frente ou para trás */
 function shift(m, d) {
@@ -64,24 +77,37 @@ const fmt = (q, u) =>
   : q >= 1000 ? (q / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 2 }) + (u === 'g' ? ' kg' : ' L')
   : Math.round(q) + ' ' + u;
 
+/* quantidade de uma linha da lista: pacotes (se o item tem embalagem em PACOTE) ou g/ml/un */
+const qtd = x => x.pack
+  ? x.buy + (x.buy === 1 ? ' pacote' : ' pacotes') + ' (' + x.pack + ' un cada)'
+  : fmt(x.buy, ing(x.k).unit);
+
 /* ---------- Contas ---------- */
 
-/* Lista de compras = (o que o plano pede - o que há na despensa) + itens avulsos */
+/* Lista de compras (por necessidade, não por mês) =
+     itens que ACABARAM na despensa (quantidade 0) + o que as receitas do plano do mês de hoje pedem
+     e a despensa não cobre + itens avulsos */
 function shopping() {
-  const need = {}, pl = planDoc(), extra = pl.extra || {}, skip = pl.skip || {};
-  for (const [id, v] of Object.entries(pl.items)) {
+  const need = {}, pl = S.plan[mesHoje] || { items: {} }, ld = listaDoc(), extra = ld.extra || {}, skip = ld.skip || {};
+  for (const [id, v] of Object.entries(pl.items || {})) {
     const r = S.recipes[id];
     if (!r) continue;
     const left = Math.max(0, v.times - (v.done || 0));  // porções que ainda faltam fazer
     for (const i of r.items) if (left) need[i.k] = (need[i.k] || 0) + i.q * left / (r.yield || 1);
   }
   for (const k in extra) need[k] = need[k] || 0;
+  for (const k in S.pantry) if (!(S.pantry[k].qty > 0)) need[k] = need[k] || 0;  // acabou na despensa
   return Object.entries(need).map(([k, q]) => {
     const have = S.pantry[k]?.qty || 0;
+    const acabou = !!S.pantry[k] && !(have > 0);
     let buy = Math.max(0, q - have);
     // arredonda para cima: unidade inteira, ou de 10 em 10 g/ml
     buy = ing(k).unit === 'un' ? Math.ceil(buy - 1e-6) : Math.ceil((buy - 1e-6) / 10) * 10;
-    return { k, need: q, have, buy: Math.max(0, buy) + (extra[k] || 0) };
+    if (acabou) buy = Math.max(buy, reporDe(k));  // acabou: compra pelo menos a quantidade de reposição
+    // item com embalagem (PACOTE, em dados.js): compra em pacotes inteiros
+    const pack = PACOTE[k];
+    if (pack) return { k, need: q, have, acabou, pack, buy: Math.ceil((Math.max(0, buy) + (extra[k] || 0)) / pack - 1e-6) };
+    return { k, need: q, have, acabou, buy: Math.max(0, buy) + (extra[k] || 0) };
   })
     .filter(x => !skip[x.k])
     .sort((a, b) => ing(a.k).name.localeCompare(ing(b.k).name, 'pt'));
@@ -89,7 +115,7 @@ function shopping() {
 
 /* ---------- Salvar ---------- */
 const queue = {};  // garante uma gravação por vez em cada item
-/* save('pantry', 'ovo', {qty: 6}) grava;  save('pantry', 'ovo', null) apaga */
+/* save('pantry', 'ovo', {qty: 6, repor: 30}) grava (repor é opcional);  save('pantry', 'ovo', null) apaga */
 function save(col, id, data) {
   if (data === null) delete S[col][id]; else S[col][id] = data;
   if (!db) {  // fora do Claude: guarda no próprio navegador

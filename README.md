@@ -1,11 +1,12 @@
 # Feira do mês
 
-App de planejamento de refeições e lista de compras mensal, com visual creme, contornos marrons e cartões arredondados.
+App de planejamento de refeições e lista de compras por necessidade, com visual creme, contornos marrons e cartões arredondados.
 
 ## O que faz
 
 - Plano mensal por porções de cada receita (café da manhã, almoço, lanche e jantar)
-- Lista de compras: o que o mês pede menos o que há na despensa, mais itens avulsos
+- Lista de compras (não é mensal): o que acabou na despensa (quantidade 0; repõe a quantidade definida em "repor"), mais o que as receitas planejadas no mês de hoje pedem e a despensa não cobre, mais itens avulsos
+- Rap10 e pão de forma são comprados em pacotes (`PACOTE`, em `js/dados.js`)
 - "Fiz 1 porção" desconta os ingredientes da despensa
 - Filtro por refeição (café da manhã, almoço, lanche, jantar) nas telas Plano e Receitas
 

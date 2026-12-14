@@ -43,7 +43,7 @@ Object.assign(ACOES, {
     const before = { r: S.recipes[id], p: planDoc(), m: month, pan: r.items.map(i => [i.k, S.pantry[i.k]]) };
     const p = clone(planDoc()), v = p.items[id] || { times: 0, done: 0 };
     if (v.done < v.times) { v.done++; p.items[id] = v; save('plan', month, p); }
-    for (const i of r.items) if (S.pantry[i.k]) save('pantry', i.k, { qty: Math.max(0, S.pantry[i.k].qty - i.q / r.yield) });
+    for (const i of r.items) if (S.pantry[i.k]) save('pantry', i.k, { ...S.pantry[i.k], qty: Math.max(0, S.pantry[i.k].qty - i.q / r.yield) });
     r.made = (r.made || 0) + 1;
     save('recipes', id, r);
     toast('Anotado. Descontei da despensa.', () => {
