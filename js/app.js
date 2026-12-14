@@ -125,6 +125,9 @@ function importarPlanilha() {
 		const k = key(nome);
 		save("ing", k, { name: nome, unit, sec });
 		if (!COBERTOS_PELAS_RECEITAS.map(key).includes(k)) p.extra[k] = (p.extra[k] || 0) + qtd;
+		// item que as receitas já usam: entra na despensa zerado, então aparece na lista de compras
+		// (com a quantidade da planilha) e, depois de "Comprei", passa a ser acompanhado na despensa
+		else if (!S.pantry[k]) save("pantry", k, { qty: 0 });
 	}
 	// troca as receitas de exemplo pelas da planilha
 	Object.entries(S.recipes).filter(([, r]) => r.example && !r.made).forEach(([id]) => save("recipes", id, null));
@@ -212,6 +215,9 @@ function ajustarMedidas() {
 	if (l.medidasAjustadas) return;
 	// quanto vale 1 "un" antiga em gramas (1 pacote)
 	const pacote = { aveia: 500, chia: 100, "grao-de-bico": 500 };
+	// só converte se o item ainda era contado em "un" (instalação nova já nasce em gramas)
+	const eraUn = (k) => k in pacote && S.ing[k] && S.ing[k].unit === "un";
+	const eraUnAntes = { aveia: eraUn("aveia"), chia: eraUn("chia"), "grao-de-bico": eraUn("grao-de-bico") };
 	const troca = { aveia: "aveia-em-flocos", "chia-em-graos": "chia", "grao-de-bico-cozido": "grao-de-bico" };
 	const novo = (k) => troca[k] || k;
 	// ingredientes
@@ -228,7 +234,7 @@ function ajustarMedidas() {
 	for (const velho of ["aveia", "chia", "grao-de-bico", "chia-em-graos", "grao-de-bico-cozido"]) {
 		const v = S.pantry[velho];
 		if (!v) continue;
-		const emUn = velho in pacote;
+		const emUn = !!eraUnAntes[velho];
 		const qty = emUn ? v.qty * pacote[velho] : v.qty;
 		const k = novo(velho);
 		const { repor, ...resto } = v;
@@ -241,7 +247,7 @@ function ajustarMedidas() {
 	for (const velho of ["aveia", "chia", "grao-de-bico", "chia-em-graos", "grao-de-bico-cozido"]) {
 		const k = novo(velho);
 		if (l.extra[velho]) {
-			const q = velho in pacote ? l.extra[velho] * pacote[velho] : l.extra[velho];
+			const q = eraUnAntes[velho] ? l.extra[velho] * pacote[velho] : l.extra[velho];
 			delete l.extra[velho];
 			l.extra[k] = (l.extra[k] || 0) + q;
 		}
